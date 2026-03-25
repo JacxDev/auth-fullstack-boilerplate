@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "@/store/Providers";
+import { OfflineGate } from "@/components/offline/OfflineGate";
+
+export const metadata: Metadata = {
+  manifest: "/manifest.json",
+};
 
 export default function RootLayout({
   children,
@@ -9,7 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <OfflineGate>{children}</OfflineGate>
+        </Providers>
       </body>
     </html>
   );
